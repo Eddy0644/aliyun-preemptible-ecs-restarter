@@ -1,0 +1,14 @@
+{
+  "name": "aliyun-preempt-email-listener",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker - 监听阿里云抢占式实例关机邮件并触发 webhook",
+  "main": "src/index.js",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
+

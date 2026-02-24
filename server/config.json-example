@@ -1,0 +1,42 @@
+{
+  "_comment": "阿里云抢占式实例自动重启服务配置文件",
+  "_usage": "复制此文件为 config.json 并填写实际配置",
+
+  "server": {
+    "host": "0.0.0.0",
+    "port": 33011,
+    "path": "/aliyun-preempt-restarter-12345678"
+  },
+
+  "aliyun": {
+    "accessKeyId": "0000000000000000000000",
+    "accessKeySecret": "0000000000000000000000",
+    "regionId": "ap-northeast-1",
+    "instanceIds": [
+      "i-00000000000000000000"
+    ]
+  },
+
+  "timing": {
+    "shutdownNoticeDelaySec": 310,
+    "retryIntervalSec": 20,
+    "postStartCheckDelaySec": 40,
+    "statusCheckIntervalMin": 6
+  },
+
+  "webhook": {
+    "enabled": true,
+    "urlTemplate": "https://api.telegram.org/bot{TOKEN}/sendMessage?chat_id={CHAT_ID}&text={MESSAGE}",
+    "urlParams": {
+      "TOKEN": "0000000000000000000000:0000000000000000000000",
+      "CHAT_ID": "-100"
+    },
+    "templates": {
+      "onShutdownNotice": "⚠️ 收到阿里云抢占式实例关机预告\n实例: {instanceIds}\n时间: {time}",
+      "onRestartSuccess": "✅ 实例重启成功\n实例: {instanceId}\n状态: 运行中\n时间: {time}",
+      "onOfflineDetected": "🔴 定时检测发现实例离线\n实例: {instanceId}\n时间: {time}\n正在尝试重启...",
+      "onInstanceDeleted": "❌ 实例已被删除，停止监控\n实例: {instanceId}\n时间: {time}"
+    }
+  }
+}
+

@@ -1,0 +1,12 @@
+# Cloudflare Worker 配置文件
+# 用于阿里云抢占式实例邮件监听
+name = "aliyun-preempt-email-listener"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# 环境变量配置 (生产环境请使用 wrangler secret 设置)
+[vars]
+# 触发的 webhook URL (收到匹配邮件后调用)
+WEBHOOK_URL = "https://example.com/aliyun-preempt-restarter-12345678"
+
+
